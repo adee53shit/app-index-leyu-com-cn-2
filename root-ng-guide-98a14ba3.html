@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NG导航 · 快速识别网站用途</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #1e2a3a;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 72px 0 48px;
+        }
+
+        .hero h1 {
+            font-size: 2.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            color: #0d1b2a;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #4a5b6e;
+            max-width: 580px;
+        }
+
+        .hero .sub {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            color: #6d7d8f;
+        }
+
+        /* ===== 通用段落 ===== */
+        section {
+            padding: 40px 0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-bottom: 20px;
+            color: #0d1b2a;
+            border-bottom: 1px solid #e5eaef;
+            padding-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 1.1rem;
+            color: #2a3b4c;
+        }
+
+        /* ===== 优势区（三列卡片） ===== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin: 28px 0 8px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .feature-card h3 {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #0d1b2a;
+        }
+
+        .feature-card p {
+            font-size: 0.92rem;
+            color: #4a5b6e;
+            margin-bottom: 0;
+        }
+
+        /* ===== 说明区 ===== */
+        .intro-highlight {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 28px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            margin: 16px 0 8px;
+        }
+
+        .intro-highlight p {
+            margin-bottom: 0.9rem;
+        }
+
+        /* ===== FAQ 摘要 ===== */
+        .faq-block {
+            background: #f3f6f9;
+            border-radius: 16px;
+            padding: 28px 30px;
+            margin: 16px 0 8px;
+        }
+
+        .faq-item {
+            margin-bottom: 18px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #0d1b2a;
+            margin-bottom: 6px;
+        }
+
+        .faq-a {
+            font-size: 0.93rem;
+            color: #4a5b6e;
+            padding-left: 6px;
+        }
+
+        /* ===== 底部 ===== */
+        .footer {
+            border-top: 1px solid #e5eaef;
+            padding: 32px 0 48px;
+            margin-top: 16px;
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+            color: #6d7d8f;
+            margin-bottom: 4px;
+        }
+
+        .footer a {
+            color: #1b4f72;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .footer a:hover {
+            border-bottom-color: #1b4f72;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                padding: 48px 0 32px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .intro-highlight,
+            .faq-block {
+                padding: 20px 18px;
+            }
+
+            section {
+                padding: 28px 0;
+            }
+
+            .container {
+                padding: 0 18px;
+            }
+
+            .footer {
+                padding: 24px 0 40px;
+            }
+        }
+
+        @media (min-width: 641px) and (max-width: 860px) {
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <header class="hero">
+            <h1>一眼识别网站用途</h1>
+            <p>你在找某个网站时，是不是常常要先点进去看半天，才发现不是自己想要的？<br>NG导航 把这件事简化了。</p>
+            <p class="sub">一个围绕「快速判断网站是干什么的」而整理的导航工具，不废话，不堆砌。</p>
+        </header>
+
+        <!-- 优势区 -->
+        <section>
+            <h2>为什么值得留意</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>一句话描述</h3>
+                    <p>每个收录的站点都配有一句直白的功能说明，你扫一眼就能决定是否点进去。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>分类即场景</h3>
+                    <p>不是按字母或随机排序，而是按「什么情况下会用」来分，找起来更自然。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>保持克制</h3>
+                    <p>没有弹窗、没有推荐流，也不会把你引到无关页面。打开就是工具本身。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 说明区 -->
+        <section>
+            <h2>它是怎么做的</h2>
+            <div class="intro-highlight">
+                <p><strong>NG导航</strong> 收集了你在日常工作中可能需要的各类站点——从设计素材、在线文档、到技术手册、写作辅助，每个链接都附带一段简短的用途摘要。这样你就不必在好几个标签页之间反复切换，只为了确认一个网站能不能解决眼前的问题。</p>
+                <p>它更像一个<strong>参考架</strong>：你想起某个工具的名字，或者记得它大概能做什么，但不确定具体网址——这时候翻开 <a href="https://root-ng.com">NG导航</a>，往往能直接找到。不需要搜索，不需要翻历史记录。</p>
+                <p style="margin-bottom: 0;">如果你也厌烦了那种「先收藏再说，然后永远想不起来为什么收藏它」的体验，这个方向可能刚好合你节奏。</p>
+            </div>
+        </section>
+
+        <!-- FAQ 摘要 -->
+        <section>
+            <h2>一些你可能想问的</h2>
+            <div class="faq-block">
+                <div class="faq-item">
+                    <div class="faq-q">—— 里面的网站多吗？更新快不快？</div>
+                    <div class="faq-a">数量不算特别庞大，但每个都是经过筛选的。更新节奏取决于日常发现，不为了凑数而添加。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">—— 适合哪些人用？</div>
+                    <div class="faq-a">设计师、开发者、内容创作者、以及任何经常需要快速查找工具站的人。如果你每天打开浏览器第一件事是找某个在线工具，应该会习惯它。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">—— 我需要注册或登录吗？</div>
+                    <div class="faq-a">完全不需要。它就是一个静态页面集合，打开即用，没有任何账户系统。</div>
+                </div>
+                <div class="faq-item" style="margin-bottom: 0;">
+                    <div class="faq-q">—— 如果我有好用的站点想推荐呢？</div>
+                    <div class="faq-a">目前页面底部提供了联系线索，你可以按指引提交。合适的话会在后续整理中加入。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <p>一个关于「快速识别网站用途」的小项目 · <a href="https://root-ng.com">NG导航</a></p>
+            <p style="margin-top: 12px; font-size: 0.85rem; color: #8f9eb1;">不跟踪，不推荐，不打扰。</p>
+        </footer>
+    </div>
+</body>
+</html>
