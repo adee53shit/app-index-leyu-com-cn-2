@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>中国体彩 · 产品说明页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f2f7fb;
+            color: #1c2e3a;
+            line-height: 1.6;
+            padding: 0 1.25rem;
+        }
+        .page {
+            max-width: 1040px;
+            margin: 2rem auto;
+            background: #ffffff;
+            border-radius: 32px 32px 24px 24px;
+            box-shadow: 0 12px 30px rgba(0, 60, 60, 0.06);
+            overflow: hidden;
+            padding: 0 1.5rem 2.5rem;
+        }
+
+        /* 蓝绿色点缀 */
+        .accent {
+            color: #1b7f7a;
+        }
+        .accent-bg {
+            background: #d8f0ed;
+        }
+        .accent-border {
+            border-left: 4px solid #1b7f7a;
+        }
+
+        /* hero */
+        .hero {
+            padding: 2.8rem 0 1.2rem;
+            border-bottom: 1px solid #e6f0ef;
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #0a3836;
+        }
+        .hero h1 span {
+            background: linear-gradient(145deg, #1b7f7a 10%, #2d9c92 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            margin-top: 0.6rem;
+            font-size: 1.05rem;
+            max-width: 680px;
+            color: #405b5b;
+        }
+
+        /* 网格卡片 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+        .card {
+            background: #f8fcfe;
+            border-radius: 20px;
+            padding: 1.6rem 1.3rem;
+            box-shadow: 0 2px 6px rgba(27, 127, 122, 0.04);
+            transition: 0.2s ease;
+            border: 1px solid #e9f1f0;
+        }
+        .card:hover {
+            border-color: #b6dad6;
+            box-shadow: 0 8px 18px rgba(27, 127, 122, 0.06);
+        }
+        .card h3 {
+            font-weight: 500;
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: #1f504c;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .card h3::before {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #2bb5ad;
+            border-radius: 4px 0 10px 0;
+            margin-right: 0.2rem;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #2c4b48;
+            margin: 0.2rem 0 0.15rem;
+        }
+        .card .meta {
+            font-size: 0.8rem;
+            color: #62807b;
+            margin-top: 0.55rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #d5e4e1;
+        }
+
+        /* 场景列表 — 不使用卡片，用紧凑风格 */
+        .usage-section {
+            background: #f5fbfa;
+            border-radius: 24px;
+            padding: 1.8rem 1.6rem;
+            margin: 2rem 0;
+        }
+        .usage-section h2 {
+            font-weight: 500;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #0a3836;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .usage-section h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, #b6d6d1, transparent);
+        }
+        .usage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .usage-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            font-size: 0.98rem;
+            background: white;
+            padding: 0.7rem 1rem 0.7rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #e1eeeb;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.01);
+        }
+        .usage-item strong {
+            color: #1b7f7a;
+            font-weight: 500;
+            min-width: 4.2rem;
+        }
+        .usage-item span {
+            color: #1e3e3b;
+        }
+
+        /* 提示块 */
+        .tip-box {
+            background: #ecf6f3;
+            border-left: 6px solid #1b7f7a;
+            border-radius: 16px;
+            padding: 1.2rem 1.4rem;
+            margin: 2rem 0 1.5rem;
+            font-size: 0.95rem;
+            color: #1a3d3a;
+        }
+        .tip-box strong {
+            color: #08524d;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0 1.8rem;
+            padding: 0;
+        }
+        .faq-item {
+            padding: 0.9rem 1.2rem;
+            background: #fafdfd;
+            border-radius: 18px;
+            border: 1px solid #e1eeeb;
+        }
+        .faq-item .q {
+            font-weight: 500;
+            color: #0a3836;
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+        .faq-item .a {
+            color: #3e625e;
+            font-size: 0.92rem;
+        }
+
+        /* 链接嵌入段落 */
+        .inline-link {
+            color: #1b7f7a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1.5px;
+            font-weight: 450;
+            transition: 0.15s;
+        }
+        .inline-link:hover {
+            color: #0c5c56;
+            text-decoration-color: #0c5c56;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            margin-top: 2.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e1eeeb;
+            font-size: 0.86rem;
+            color: #6f8b86;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-note a {
+            color: #1b7f7a;
+            text-decoration: none;
+            border-bottom: 1px dotted #b5d4cf;
+        }
+        .footer-note a:hover {
+            border-bottom-style: solid;
+            color: #08524d;
+        }
+
+        /* 移动端 */
+        @media (max-width: 640px) {
+            body {
+                padding: 0 0.8rem;
+            }
+            .page {
+                padding: 0 0.8rem 2rem;
+                border-radius: 24px;
+                margin: 1rem auto;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .hero {
+                padding: 1.8rem 0 1rem;
+            }
+            .usage-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.2rem;
+                padding: 0.9rem 1rem;
+                border-radius: 24px;
+            }
+            .usage-item strong {
+                min-width: auto;
+            }
+            .faq-item {
+                padding: 0.75rem 0.9rem;
+            }
+            .footer-note {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+        }
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.35rem;
+            }
+            .card {
+                padding: 1.2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 摘要区 -->
+    <div class="hero">
+        <h1><span>中国体彩</span> · 产品说明</h1>
+        <p>国家公益彩票核心产品，以体育赛事为媒介，承担社会公益金筹集使命。本页摘要介绍其机制、使用场景与理性参与原则。</p>
+    </div>
+
+    <!-- 亮点网格卡片 -->
+    <div class="grid-2">
+        <div class="card">
+            <h3>公益金支柱</h3>
+            <p>每购买一份彩票，约35%资金纳入体育彩票公益金，用于公共体育设施、全民健身、奥运争光及补充社保基金等国家项目。</p>
+            <div class="meta">资金流向受财政部监管，年度公告可查</div>
+        </div>
+        <div class="card">
+            <h3>简单参与</h3>
+            <p>无需复杂规则，选择数字或竞猜赛果即完成投注。单注金额低（通常2元），覆盖人群广，线上线下渠道并行。</p>
+            <div class="meta">实体店 + 合规线上服务</div>
+        </div>
+        <div class="card">
+            <h3>竞猜型产品矩阵</h3>
+            <p>包括竞彩足球、竞彩篮球、传统足彩等，基于真实体育赛事结果，提供多种玩法（胜平负、让球、比分等）。</p>
+            <div class="meta">赛事覆盖五大联赛、NBA、国际大赛</div>
+        </div>
+        <div class="card">
+            <h3>开奖透明机制</h3>
+            <p>开奖过程由公证处现场监督，部分玩法直播开奖，历史开奖数据完全公开，支持在线查询与核对。</p>
+            <div class="meta">开奖频率：每日/每周多次</div>
+        </div>
+    </div>
+
+    <!-- 使用建议 / 场景 -->
+    <div class="usage-section">
+        <h2>常见使用场景</h2>
+        <div class="usage-list">
+            <div class="usage-item"><strong>赛前分析</strong><span>结合球队近期状态、伤病、主客场数据，辅助竞彩串关或单关选择。</span></div>
+            <div class="usage-item"><strong>数字娱乐</strong><span>超级大乐透、排列3等数字型产品，适合小额娱乐，频率可控。</span></div>
+            <div class="usage-item"><strong>合买跟单</strong><span>通过官方认证组织参与合买，分摊资金压力，共享分析思路。</span></div>
+            <div class="usage-item"><strong>公益认知</strong><span>了解每注彩票的公益属性，将购彩视为微公益行为而非投资。</span></div>
+        </div>
+    </div>
+
+    <!-- 提示 + 可信访问说明 -->
+    <div class="tip-box">
+        <strong>理性提示</strong> 彩票本质是机会游戏，中奖为小概率事件。建议每月投入不超过可支配收入的1-2%，不借贷、不沉迷。未成年人不得购买彩票及兑奖。<br>
+        <span style="display:inline-block; margin-top: 0.4rem;">如需获取官方开奖、玩法规则、公益金公示等，可前往 <a href="https://lotto-163.com" class="inline-link">中国体彩</a> 查阅。</span>
+    </div>
+
+    <!-- FAQ 摘要（紧凑） -->
+    <h2 style="font-weight:500; font-size:1.15rem; margin: 1.4rem 0 0.6rem; color:#0a3836;">常见问题摘要</h2>
+    <div class="faq-mini">
+        <div class="faq-item">
+            <span class="q">▪ 购买后可以退款或转让吗？</span>
+            <span class="a">根据《彩票管理条例》，彩票不记名、不挂失，售出后不得退换、转让。请确认后再购买。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">▪ 中奖后如何兑奖？</span>
+            <span class="a">单注1万元以下可在任意代销点兑奖；万元以上需持中奖彩票原件及身份证至当地体彩中心办理。兑奖期限60天。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">▪ 竞彩开奖结果是否实时？</span>
+            <span class="a">竞彩足球/篮球在比赛结束后由官方系统根据实际赛果开奖，通常几分钟内更新，可在官方渠道查询。</span>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        <span>© 产品说明页 · 仅供信息参考</span>
+        <span>数据来源：国家体育总局体育彩票管理中心 · <a href="https://lotto-163.com">中国体彩</a></span>
+    </div>
+
+</div>
+</body>
+</html>
