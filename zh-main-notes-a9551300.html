@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 再访与收藏</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+      background: linear-gradient(145deg, #fff7e8 0%, #ffecd2 35%, #fcdfc0 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.2rem;
+      line-height: 1.7;
+      color: #2e241e;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      width: 100%;
+    }
+
+    /* 卡片组件 */
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 8px 28px rgba(190, 130, 80, 0.14), 0 2px 8px rgba(0, 0, 0, 0.02);
+      backdrop-filter: blur(2px);
+      margin-bottom: 2.2rem;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 36px rgba(180, 110, 60, 0.18);
+    }
+
+    /* hero 区 */
+    .hero {
+      text-align: center;
+      padding: 3.4rem 2rem 3rem;
+      background: linear-gradient(125deg, #fffaf0 0%, #ffe9d4 100%);
+      border-radius: 36px;
+      margin-bottom: 2.4rem;
+      border: 1px solid rgba(255, 210, 170, 0.4);
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #4f3122;
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .hero .sub {
+      font-size: 1.2rem;
+      color: #725544;
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0.6rem auto 0;
+      font-size: 1.1rem;
+      color: #5f4437;
+    }
+
+    .hero .bookmark-tip {
+      display: inline-block;
+      margin-top: 1.6rem;
+      background: #e6d2be;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      color: #3e2c20;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+    }
+
+    /* 标题风格 */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 550;
+      color: #4b3225;
+      margin-bottom: 1.2rem;
+      border-left: 5px solid #dbaa7c;
+      padding-left: 1rem;
+    }
+
+    .section-sub {
+      color: #6c5546;
+      margin-top: -0.6rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.98rem;
+    }
+
+    /* 优势区 三列 */
+    .advantages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .advantage-item {
+      flex: 1 1 180px;
+      background: #fcf7f1;
+      border-radius: 20px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      border: 1px solid #f0ded0;
+      transition: background 0.2s;
+    }
+
+    .advantage-item:hover {
+      background: #f7ede3;
+    }
+
+    .advantage-item .emoji-big {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .advantage-item h3 {
+      font-size: 1.15rem;
+      font-weight: 550;
+      color: #4a3326;
+      margin-bottom: 0.3rem;
+    }
+
+    .advantage-item p {
+      font-size: 0.92rem;
+      color: #695548;
+    }
+
+    /* 说明区（再次访问） */
+    .revisit-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .revisit-note .text-part {
+      flex: 2 1 240px;
+    }
+
+    .revisit-note .highlight-box {
+      flex: 1 1 160px;
+      background: #f0e0d0;
+      padding: 1.2rem 0.8rem;
+      border-radius: 24px;
+      text-align: center;
+      font-weight: 500;
+      color: #3a281d;
+      border: 1px dashed #c9aa8d;
+    }
+
+    .revisit-note .highlight-box span {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #553a27;
+    }
+
+    .faq-mini {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .faq-mini li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid #eeded0;
+    }
+
+    .faq-mini li:last-child {
+      border-bottom: none;
+    }
+
+    .faq-mini strong {
+      color: #4d3524;
+      font-weight: 600;
+      display: inline-block;
+      margin-right: 0.4rem;
+    }
+
+    .faq-mini .q {
+      color: #735f4e;
+    }
+
+    .faq-mini .a {
+      display: block;
+      color: #4e3a2b;
+      margin-top: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    /* 底部链接 */
+    .footer-links {
+      background: #f5e7db;
+      border-radius: 40px;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      border: 1px solid #e7d1be;
+      margin-top: 0.5rem;
+    }
+
+    .footer-links p {
+      margin: 0.4rem 0;
+      font-size: 0.98rem;
+      color: #4d3829;
+    }
+
+    .footer-links a {
+      color: #794f34;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #c9a886;
+      transition: border 0.15s, color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: #a86c48;
+      border-bottom: 1px solid #a86c48;
+    }
+
+    .btn-link {
+      display: inline-block;
+      background: #dbb396;
+      color: #2f1f15;
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      border: none;
+      box-shadow: 0 2px 6px rgba(150, 90, 55, 0.1);
+      margin: 0.3rem 0;
+    }
+
+    .btn-link:hover {
+      background: #cfa17f;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      body {
+        padding: 1.2rem 0.8rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .card {
+        padding: 1.6rem 1.2rem;
+      }
+      .hero {
+        padding: 2.2rem 1rem;
+      }
+      .advantages {
+        gap: 1rem;
+      }
+      .advantage-item {
+        flex: 1 1 100%;
+      }
+      .section-title {
+        font-size: 1.4rem;
+      }
+      .revisit-note {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HERO 区 -->
+  <div class="hero">
+    <h1>爱游戏 · 再次遇见</h1>
+    <div class="sub">收藏这个角落，随时回来看看</div>
+    <p>
+      有人把这里当作游戏根据地，也有人只是路过，后来却一次又一次地回来。<br>
+      不复杂，不喧哗，就是一片可以轻松待着的游戏小站。
+    </p>
+    <div class="bookmark-tip">⭐ 加入浏览器收藏夹 · 下次不迷路</div>
+  </div>
+
+  <!-- 优势区 (为什么再次回来) -->
+  <div class="card">
+    <div class="section-title">为什么总想再回来</div>
+    <div class="section-sub">一些细小但真实的理由</div>
+    <div class="advantages">
+      <div class="advantage-item">
+        <span class="emoji-big">📁</span>
+        <h3>记性好</h3>
+        <p>每次来都保留你上次的节奏，不用重新适应。</p>
+      </div>
+      <div class="advantage-item">
+        <span class="emoji-big">🧩</span>
+        <h3>内容稳</h3>
+        <p>不刻意追热点，持续更新你关心的游戏信息。</p>
+      </div>
+      <div class="advantage-item">
+        <span class="emoji-big">☕</span>
+        <h3>氛围轻</h3>
+        <p>没有弹窗和夸张标语，像老朋友家的客厅。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 说明区 (关注与回访) -->
+  <div class="card">
+    <div class="section-title">持续关注 · 自然回访</div>
+    <div class="revisit-note">
+      <div class="text-part">
+        <p style="margin-bottom: 0.8rem;">
+          我们更希望你是因为「有用、有趣」而再次打开网站，而不是因为强迫推送。翻一翻新的游戏动态，或者看看之前收藏的内容还在不在——<strong>这里不做复杂会员体系，只保留最朴素的回访体验。</strong>
+        </p>
+        <p>
+          有人每隔两周回来看看更新，有人把页面留在标签栏里。如果你也打算把 <a href="https://zh-main-i-game.com.cn" style="color: #7b533b; font-weight: 600; text-decoration: underline wavy #dbb396 1px;">爱游戏</a> 当作一个常去的地方，不需要记住密码，也不用填写问卷。
+        </p>
+      </div>
+      <div class="highlight-box">
+        <span>常回来</span>
+        没有压力，只有内容
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 + 小提示 -->
+  <div class="card">
+    <div class="section-title">你可能想知道的 · FAQ 摘要</div>
+    <ul class="faq-mini">
+      <li>
+        <strong>Q:</strong> <span class="q">网站内容会经常变动吗？</span>
+        <span class="a">更新有节奏，不频繁也不冷清。游戏资讯、推荐和专题会不定期刷新，适合隔段时间回来看一眼。</span>
+      </li>
+      <li>
+        <strong>Q:</strong> <span class="q">需要注册或者登录才能用吗？</span>
+        <span class="a">不需要。你只需要一个浏览器，直接打开就是全部内容。收藏即会员。</span>
+      </li>
+      <li>
+        <strong>Q:</strong> <span class="q">为什么我上次看到的一个栏目这次找不到了？</span>
+        <span class="a">部分内容会归档或重组，但核心的游戏信息一直保留。你也可以通过站内导航或搜索（如果有）重新找到。</span>
+      </li>
+      <li>
+        <strong>Q:</strong> <span class="q">我想把网站推荐给朋友，怎么说？</span>
+        <span class="a">直接分享 <a href="https://zh-main-i-game.com.cn" style="color:#6d4f38; font-weight:500;">爱游戏</a> 这个链接就好，对方打开就能看到当下最新的内容。</span>
+      </li>
+    </ul>
+    <div style="margin-top: 1.2rem; background: #f3e6db; border-radius: 60px; padding: 0.7rem 1.2rem; font-size: 0.95rem;">
+      💡 <strong>小建议：</strong> 如果是手机浏览器，添加到主屏幕也能获得类似 app 的快速入口。
+    </div>
+  </div>
+
+  <!-- 底部链接 -->
+  <div class="footer-links">
+    <p>
+      再次回到 <a href="https://zh-main-i-game.com.cn" class="btn-link" style="display:inline-block; margin:0 0.2rem;">爱游戏</a>
+      ，每次都有一些熟悉的踏实感。
+    </p>
+    <p style="font-size:0.9rem; margin-top:0.8rem; color:#5e4a3b;">
+      不用刻意记住 · 想起来了就来
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
