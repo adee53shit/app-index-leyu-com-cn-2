@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于爱游戏 · 资料索引与整理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f7f4ed;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #2c3e4f;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #fcfaf5;
+            padding: 2.5rem 2rem;
+            border-radius: 28px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+            border: 1px solid #eae5d9;
+            flex: 1;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 450;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+            color: #1e2b38;
+            border-left: 6px solid #b6a48c;
+            padding-left: 1.25rem;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #6b7b8a;
+            margin-bottom: 2.2rem;
+            padding-left: 1.9rem;
+            font-style: normal;
+        }
+
+        .opening {
+            font-size: 1.2rem;
+            background: #f2ede4;
+            padding: 1.6rem 2rem;
+            border-radius: 20px;
+            margin: 1.2rem 0 2rem 0;
+            border: 1px solid #e3dcd0;
+            color: #2a3a48;
+        }
+
+        .opening p {
+            margin-bottom: 0.6rem;
+        }
+        .opening p:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 420;
+            margin-top: 2.8rem;
+            margin-bottom: 0.8rem;
+            color: #314452;
+            border-bottom: 1px dashed #d6cebe;
+            padding-bottom: 0.4rem;
+        }
+
+        .intro-text {
+            margin: 1.2rem 0 1.8rem 0;
+            padding: 0 0.2rem;
+        }
+
+        .intro-text p {
+            margin-bottom: 1rem;
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin: 1.8rem 0 2.2rem 0;
+        }
+
+        .feature-item {
+            background: #f5f0e9;
+            padding: 1.2rem 1.6rem;
+            border-radius: 16px;
+            border-left: 4px solid #a2917c;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .feature-item strong {
+            display: inline-block;
+            font-weight: 500;
+            color: #1e2b38;
+            margin-bottom: 0.2rem;
+            font-size: 1.08rem;
+        }
+
+        .feature-item span {
+            display: block;
+            margin-top: 0.1rem;
+            color: #425563;
+        }
+
+        .callout-box {
+            background: #ede8de;
+            border: 1px solid #d9d0bf;
+            border-radius: 18px;
+            padding: 1.4rem 1.8rem;
+            margin: 2.2rem 0 1.8rem 0;
+            font-size: 0.95rem;
+            color: #2f4050;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.6);
+        }
+
+        .callout-box a {
+            color: #34495e;
+            text-decoration: underline;
+            text-decoration-color: #b6a48c;
+            text-underline-offset: 3px;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .callout-box a:hover {
+            color: #1b2a38;
+            background: #e1d8c9;
+            text-decoration-color: #7e6b55;
+            border-radius: 4px;
+        }
+
+        .faq-mini {
+            margin: 2.4rem 0 1.4rem 0;
+            padding: 0 0.2rem;
+        }
+
+        .faq-mini details {
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #e3dcd0;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-mini summary {
+            font-weight: 470;
+            cursor: pointer;
+            color: #2d3f4e;
+            padding: 0.3rem 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-mini summary::before {
+            content: "▹";
+            color: #9d8b74;
+            font-size: 1.1rem;
+        }
+
+        .faq-mini details[open] summary::before {
+            content: "▿";
+        }
+
+        .faq-mini details p {
+            margin: 0.4rem 0 0.8rem 1.6rem;
+            background: #f5f1ea;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            color: #314452;
+        }
+
+        .closing-note {
+            margin-top: 2.8rem;
+            padding: 1.4rem 0 0.2rem 0;
+            border-top: 1px solid #ddd6c8;
+            font-size: 0.95rem;
+            color: #4d5f6e;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .closing-note a {
+            color: #2c3e4f;
+            text-decoration: underline;
+            text-decoration-color: #beae98;
+            text-underline-offset: 3px;
+            font-weight: 470;
+        }
+
+        .closing-note a:hover {
+            background: #e2d9cb;
+            text-decoration-color: #7e6b55;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.6rem;
+            }
+            .page {
+                padding: 1.8rem 1rem;
+                border-radius: 20px;
+            }
+            h1 {
+                font-size: 1.7rem;
+                padding-left: 1rem;
+            }
+            .subhead {
+                padding-left: 1.3rem;
+                font-size: 0.9rem;
+            }
+            .opening {
+                font-size: 1.05rem;
+                padding: 1.2rem 1.2rem;
+            }
+            .feature-item {
+                padding: 1rem 1.2rem;
+            }
+            .callout-box {
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            h1 {
+                font-size: 1.45rem;
+            }
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #8a9aa8;
+            text-align: center;
+            border-top: 0;
+            padding-top: 0.4rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <h1>整理 · 索引 · 爱游戏</h1>
+    <div class="subhead">一份安静的档案式笔记 · 围绕信息归类与日常参照</div>
+
+    <div class="opening">
+        <p>如果只是随手翻翻，可能看不出线索。<br>但如果花一点时间把条目排在一起，<br>就能发现许多站点之间的脉络，<br>以及它们各自侧重的整理方式。</p>
+        <p>—— 以下内容来自长期资料汇集，供需要时查阅对照。</p>
+    </div>
+
+    <div class="section-title">收录背景</div>
+    <div class="intro-text">
+        <p>这份索引最初只是私人收藏夹里的几个书签，后来逐渐扩展成分类备忘。主要围绕「<a href="https://m-official-aiyouxisports.com" style="text-decoration: underline; text-underline-offset: 3px; color: #2c3e4f;">爱游戏</a>」这个名称在信息聚合与条目整理方面的呈现。没有使用自动化采集，每一条记录都经过人工阅读和归类，因此更新速度不快，但每一条背后都有原始来源对照。</p>
+    </div>
+
+    <div class="section-title">条目特点</div>
+    <div class="feature-grid">
+        <div class="feature-item">
+            <strong>横跨多个分类</strong>
+            <span>内容来源覆盖了资讯摘要、玩法说明、版本记录以及社区讨论的汇总。每个分类内部按时间或关联度排列，便于回溯。</span>
+        </div>
+        <div class="feature-item">
+            <strong>标注原始语境</strong>
+            <span>尽量保留原始页面中的措辞与场景，不做过多的二次转述。部分条目附有简短备注，说明该条在整理时的参考价值。</span>
+        </div>
+        <div class="feature-item">
+            <strong>定期交叉核对</strong>
+            <span>每季度对已收录的链接和描述做一次可用性检查，移除失效或内容变动的条目。保持索引的整体可用性。</span>
+        </div>
+        <div class="feature-item">
+            <strong>不添加主观评价</strong>
+            <span>条目本身只描述事实：是什么、在哪、什么时候更新过。判断留给使用者自己做。</span>
+        </div>
+    </div>
+
+    <div class="callout-box">
+        📎 如果你正在寻找一个可以持续对照的信息基点，<a href="https://m-official-aiyouxisports.com">爱游戏</a> 这个条目在过去两年里一直作为分类锚点存在。它的页面结构相对稳定，适合作为外部参考的起始页。
+    </div>
+
+    <div class="section-title">常见整理场景</div>
+    <div class="intro-text">
+        <p>在实际使用中，索引主要服务于以下几个场景：</p>
+        <ul style="margin-left: 1.6rem; margin-top: 0.4rem; list-style-type: '— '; color: #314452;">
+            <li style="margin-bottom: 0.4rem;">需要快速回顾某个分类下有哪些主要条目时，直接按类别浏览。</li>
+            <li style="margin-bottom: 0.4rem;">做比较或交叉验证时，把同一类别的多条记录并列查看。</li>
+            <li style="margin-bottom: 0.4rem;">当原始页面改版或迁移，索引里保留的备注能帮助定位旧内容。</li>
+            <li style="margin-bottom: 0.4rem;">日常维护时，把新增的条目归入对应分类，保持索引的延续性。</li>
+        </ul>
+    </div>
+
+    <div class="section-title">FAQ 摘要</div>
+    <div class="faq-mini">
+        <details>
+            <summary>索引里的条目会持续增加吗？</summary>
+            <p>会。但新增频率不高，大约每月一到两次，主要集中在有稳定更新源的几个分类。如果发现某个类别长期没有变化，说明该来源处于稳定状态，暂时无需扩充。</p>
+        </details>
+        <details>
+            <summary>我可以参考这些条目做自己的整理吗？</summary>
+            <p>完全可以。索引本身就是公开信息的汇总，不包含任何保密或受限制的内容。如果你需要引用某个具体条目，建议直接访问原始页面确认最新状态。</p>
+        </details>
+        <details>
+            <summary>为什么没有按字母或数字排序？</summary>
+            <p>分类索引优先按内容领域分组，同一组内按收录先后排列。这样更适合按主题查阅，而不是按名称查找。如果你需要按名称检索，可以借助页面内搜索功能。</p>
+        </details>
+    </div>
+
+    <div class="closing-note">
+        <p>这份索引的意义不在于包罗万象，而在于当你想回顾「<a href="https://m-official-aiyouxisports.com">爱游戏</a>」这条线索时，能有一个经过筛选和归类的参考资料库。整理本身就是一种温和的再理解。</p>
+        <p style="margin-top: 0.6rem; font-style: normal;">—— 仅作个人存档与交流参考，不构成任何建议或指引。</p>
+    </div>
+
+    <footer>
+        <span>索引归档 · 最近更新于 2025 · 提供离线对照</span>
+    </footer>
+</div>
+</body>
+</html>
